@@ -1856,3 +1856,7 @@
 - id: ikebukuro-lavis
   name: 池袋Lavis
   note: 池袋の会場。詳細未調査
+- id: koenji-oriental-force
+  name: 高円寺オリエンタルフォース
+  aliases:
+    - 高円寺Oriental force
