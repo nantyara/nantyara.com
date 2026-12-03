@@ -39,6 +39,13 @@
   sources:
     - https://x.com/HEISEI_ARASHI/status/2125482461169877136
   timetree_id: "3108403385485903448"
+- id: event-20270104-timetree-46198304
+  slug: 20270104-timetree-46198304
+  date: 2027-01-04 19:00:00 +0900
+  title: 渋谷La.mama
+  site: 渋谷La.mama
+  timetree_id: "3112584712846198304"
+  content: TBD
 - id: event-20270105-timetree-93182614
   slug: 20270105-timetree-93182614
   date: 2027-01-05 18:00:00 +0900
