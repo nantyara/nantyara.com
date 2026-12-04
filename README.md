@@ -17,7 +17,7 @@
 
 ### 必要な環境
 
-- Node.js >= 20.0.0
+- Node.js >= 22.12.0
 - npm または yarn
 
 ### インストール
@@ -178,7 +178,8 @@ TimeTreeのラベル情報（`public_calendar_label.name`）は、YAMLファイ�
 
 ## デプロイ
 
-このサイトは静的サイトとしてビルドされるため、任意の静的サイトホスティングサービスにデプロイできます。
+このサイトは静的サイトとしてビルドされ、Cloudflare Workers（Static Assets / `wrangler.jsonc`）で配信されています。
+Cloudflare Workers Builds（GitHub 連携）により、`main` への push で自動的にビルド・デプロイされます（手動デプロイ時は `npm run build && npx wrangler deploy`）。
 
 ## 開発履歴
 
