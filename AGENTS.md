@@ -9,7 +9,8 @@ Claude Code は `CLAUDE.md` の `@AGENTS.md` 経由でこのファイルを読�
 
 ### 技術スタック
 
-- **フレームワーク**: Astro 5.x
+- **フレームワーク**: Astro 7.x
+- **ホスティング**: Cloudflare Workers（Static Assets、`wrangler.jsonc`）
 - **言語**: TypeScript
 - **データ形式**: YAML（イベント・リリース情報）
 - **スタイリング**: CSS（デフォルト）
@@ -38,7 +39,8 @@ nantyara.com/
 ├── scripts/
 │   └── validate-yaml.js        # YAML検証スクリプト
 ├── package.json
-└── astro.config.mjs
+├── astro.config.mjs
+└── wrangler.jsonc              # Cloudflare Workers (Static Assets) 設定
 ```
 
 ## データ管理
@@ -263,7 +265,7 @@ git commit -m "TimeTreeからイベントをインポート"
 1. 画像を `public/events/` に配置
 2. ファイル名は `YYYYMMDD-{slug}.jpeg` 形式を推奨
 3. ⚠️ **2MiB 以上の画像を置くと `astro build` が PWA precache 上限エラーで失敗し、
-   Cloudflare Pages のデプロイが止まる**（2026-07-06 に 2.5MB の PNG で実害）。
+   Cloudflare Workers のデプロイが止まる**（2026-07-06 に 2.5MB の PNG で実害）。
    でかい画像は `sips -s format jpeg -s formatOptions 85 in.png --out out.jpeg` 等で
    JPEG 圧縮してから置くこと。コミット前に `npm run build` が通るか確認すると確実
 4. YAMLファイルの `images` フィールドに追加:
@@ -436,6 +438,13 @@ npm run dev
 4. Layout.astro の SW 登録で、ロード時と `visibilitychange`（タブ復帰）時に `reg.update()` を明示的に実行
 
 **注意**: すでに古い SW を抱えてる端末は、新 sw.js を取得するまで直らない。手動レスキューは iOS の 設定 > Safari > 詳細 > Webサイトデータ > nantyara.com を削除。
+
+### 2026-12-04: Cloudflare Pages から Cloudflare Workers（Static Assets）へ移管
+
+- 配信基盤を Cloudflare Pages から Cloudflare Workers（Static Assets、`nantyara-com`）へ移行
+- Worker スクリプト無しの [wrangler.jsonc](wrangler.jsonc)（`assets.directory: "./dist"`、`html_handling: "auto-trailing-slash"`、`not_found_handling: "404-page"`、`routes` に `nantyara.com` の `custom_domain: true`）で配信
+- `www.nantyara.com` は Cloudflare DNS の Proxied `AAAA 100::` レコード + ゾーン Redirect Rule（`http_request_dynamic_redirect`）で `https://nantyara.com` へ 301 リダイレクト
+- 自動デプロイは Cloudflare Workers Builds（GitHub 連携：`main` push で `npm run build` → `npx wrangler deploy`、非本番ブランチで `npx wrangler versions upload`）
 
 ## venues / acts（会場・対バンDB）の運用
 
