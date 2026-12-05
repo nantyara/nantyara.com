@@ -156,13 +156,28 @@
     - "Q太郎"
 - id: event-20261219-timetree-28968262
   slug: 20261219-timetree-28968262
-  date: 2026-12-19 19:00:00 +0900
-  title: 蒲田 音楽食堂スターウッズスペース
+  date: 2026-12-19 19:30:00 +0900
+  title: OKFK 大田区蒲田復興協会 〜ゴジラに焼かれた町から〜 episode 54 CHRISTMAS SPECIAL
   site: 蒲田 音楽食堂スターウッズスペース
   timetree_id: "3108394918628968262"
-  content: TBD
+  content: |
+    【出演】
+    19時30分　猫黒すい
+    20時00分　S.B.Q.アイドル部
+    20時30分　なんちゃらアイドル
+    21時05分　香栄
+
+    開場 19時00分 / 開演 19時30分
+    チケット 2,000円 + 1オーダー（フードまたはドリンク）
+    会場 スターウッズスペース（東京都大田区蒲田5丁目25-5）
   images:
     - /events/20261219-timetree-28968262.jpg
+  acts:
+    - 猫黒すい
+    - S.B.Q.アイドル部
+    - 香栄
+  sources:
+    - https://x.com/K_Genda/status/2128445893602898324
 - id: event-20261220-wrestle-butokan
   slug: 20261220-wrestle-butokan
   date: 2026-12-20 11:45:00 +0900
