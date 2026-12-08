@@ -38,11 +38,20 @@
     - /events/20261206-timetree-78581255.jpg
 - id: event-20261207-timetree-13010044
   slug: 20261207-timetree-13010044
-  date: 2026-12-07 18:00:00 +0900
-  title: 東新宿LOVE TKO
+  date: 2026-12-07 19:00:00 +0900
+  title: なんちゃらアイドル ゆるワンマン in LOVE TKO
   site: 東新宿LOVE TKO
   timetree_id: "3073656470513010044"
-  content: TBD
+  content: |
+    なんちゃらアイドル ゆるワンマン in LOVE TKO
+
+    OPEN 18:00 / START 19:00
+    charge ¥1,500
+    新曲初公開！
+  images:
+    - /events/20261207-lovetko-yuruoneman.jpg
+  sources:
+    - https://x.com/samami27/status/2129697492912800202
 - id: event-20261212-timetree-29299160
   slug: 20261212-timetree-29299160
   date: 2026-12-12 18:10:00 +0900
@@ -232,13 +241,27 @@
   content: 大人の文化祭
 - id: event-20261226-timetree-06209888
   slug: 20261226-timetree-06209888
-  date: 2026-12-26 18:00:00 +0900
-  title: 新大久保EARTHDOM
+  date: 2026-12-26 12:00:00 +0900
+  title: GPR忘年会 2026 DAY1
   site: 新大久保EARTHDOM
   timetree_id: "3108407917406209888"
-  content: TBD
+  content: |
+    GPR忘年会 2026（12/26-27 の2日間開催。なんちゃらアイドルはスペシャルゲストとして DAY1＝12/26 に出演）
+
+    【出演（両日）】
+    ネムレス / なんちゃらアイドル / 始発待ちアンダーグラウンド / さかさまJr. / GARUDA / POPPY / THEE MOZ / WHAT AM I? / The Grateful a MogAAAz / めろん畑a go go
+
+    OPEN 11:30 / START 12:00（両日）
+    一日券 ¥2,000+1D / 両日券 ¥3,000+各日1D
+    チケット: https://tiget.net/events/536532
+
+    ライブ・餅つき・ゴリポッパーかくし芸大会あり
   images:
     - /events/20261226-timetree-06209888.jpg
+    - /events/20261226-gpr-bonenkai.jpg
+  sources:
+    - https://x.com/nantyaraidol/status/2126657868061691940
+    - https://x.com/mogaaaz/status/2130309805156053296
 - id: event-20261227-timetree-13317114
   slug: 20261227-timetree-13317114
   date: 2026-12-27 12:00:00 +0900
