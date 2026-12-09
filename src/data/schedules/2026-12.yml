@@ -30,12 +30,32 @@
 - id: event-20261206-timetree-78581255
   slug: 20261206-timetree-78581255
   date: 2026-12-06 13:00:00 +0900
-  title: なんちゃってバー 庭
+  title: 流星楽団 PRESENTS 今ちかこ チョコみんと・ひとみ 生誕祭
   site: なんちゃってバー 庭
   timetree_id: "3100958619978581255"
-  content: TBD
+  content: |
+    流星楽団 PRESENTS、今ちかこさんとチョコみんと・ひとみさんの合同生誕祭。
+
+    【タイムテーブル】
+    13:00-13:25 STELLA-EYE
+    13:25-13:50 東京海月
+    13:50-14:15 なんちゃらアイドル
+    14:15-14:40 今ちかこ
+    14:50-15:30 流星楽団
+    ※物販は16:30終了
+
+    開場 12:30 / 開演 13:00
+    3,000円（ワンドリンク付き）
+    会場 なんちゃってBar庭（千葉県千葉市中央区栄町35-10 2F）
   images:
     - /events/20261206-timetree-78581255.jpg
+  acts:
+    - STELLA-EYE
+    - 東京海月
+    - 今ちかこ
+    - 流星楽団
+  sources:
+    - https://x.com/samami27/status/2129161556651024493
 - id: event-20261207-timetree-13010044
   slug: 20261207-timetree-13010044
   date: 2026-12-07 18:00:00 +0900
@@ -225,20 +245,66 @@
   content: TBD
 - id: event-20261225-timetree-22230753
   slug: 20261225-timetree-22230753
-  date: 2026-12-25 18:00:00 +0900
-  title: 渋谷La.mama
+  date: 2026-12-25 19:00:00 +0900
+  title: 大人の文化祭 ～メリークリスマスin渋谷ラママ～
   site: 渋谷La.mama
   timetree_id: "3108397588622230753"
-  content: 大人の文化祭
+  content: |
+    【タイムテーブル】
+    19時00分　御茶海マミ
+    19時15分　ぬる
+    19時30分　ごみやしこ
+    20時00分　MCあんにゅ
+    20時30分　S.B.Q.アイドル部
+    21時10分　Digital Meat
+    21時40分　なんちゃらアイドル
+
+    OPEN 18:30 / START 19:00
+    Ticket ¥2,500（+1drink）
+    ツイキャスプレミア配信 ¥2,000（アーカイブ2週間）
+    https://premier.twitcasting.tv/c:shibuya_lamama/shopcart/466375
+  images:
+    - /events/20261225-timetree-22230753.jpg
+  acts:
+    - Digital Meat
+    - ごみやしこ
+    - MCあんにゅ
+    - S.B.Q.アイドル部
+    - ぬる
+  sources:
+    - https://x.com/shibuya_lamama/status/2127666704763498541
 - id: event-20261226-timetree-06209888
   slug: 20261226-timetree-06209888
   date: 2026-12-26 18:00:00 +0900
-  title: 新大久保EARTHDOM
+  title: GPR忘年会2026（DAY1）
   site: 新大久保EARTHDOM
   timetree_id: "3108407917406209888"
-  content: TBD
+  content: |
+    GOLLIPOP RECORD 主催の忘年会（12/26-27 の2DAYS）。なんちゃらアイドルは DAY1（12/26）にゲスト出演。
+    ライブ・餅つき・ゴリポッパーかくし芸大会あり。
+
+    【出演】
+    さかさまJr.
+    POPPY
+    The Grateful a MogAAAz
+    めろん畑a go go
+    GUEST: ネムレス《2DAYS》 / なんちゃらアイドル《DAY1》 / 始発待ちアンダーグラウンド《DAY2》
+    追加出演（出演日は未発表）: GARUDA / THEE MOZ / WHAT AM I?
+
+    OPEN 11:30 / START 12:00《両日》
+    各日券 2,000円+1D / 両日券 3,000円+各日1D
+    https://tiget.net/events/536532
   images:
     - /events/20261226-timetree-06209888.jpg
+  acts:
+    - ネムレス
+    - さかさまJr.
+    - POPPY
+    - The Grateful a MogAAAz
+    - めろん畑a go go
+  sources:
+    - https://x.com/MELONBATAKEAGO2/status/2129165133477732828
+    - https://x.com/mogaaaz/status/2130309805156053296
 - id: event-20261227-timetree-13317114
   slug: 20261227-timetree-13317114
   date: 2026-12-27 12:00:00 +0900

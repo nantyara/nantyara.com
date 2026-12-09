@@ -185,10 +185,26 @@
 - id: event-20270129-timetree-72900814
   slug: 20270129-timetree-72900814
   date: 2027-01-29 18:30:00 +0900
-  title: 渋谷La.mama あおはる生誕
-  site: 渋谷La.mama あおはる生誕
+  title: あおはる誕生日主催ライブ
+  site: 渋谷La.mama
   timetree_id: "3108407664472900814"
-  content: TBD
+  content: |
+    あおはるの誕生日主催ライブ（夜公演）。
+
+    【出演】
+    こもゆさとん(from 壊れかけのテープレコーダーズ)
+    しずくだうみ
+    sommeil sommeil
+    なんちゃらアイドル
+    あおはる
+
+    詳細は追って発表
+  acts:
+    - こもゆさとん
+    - しずくだうみ
+    - sommeil sommeil
+  sources:
+    - https://x.com/yokuwakan_nai/status/2130235795428835823
 - id: event-20270131-timetree-39032791
   slug: 20270131-timetree-39032791
   date: 2027-01-31 12:00:00 +0900
