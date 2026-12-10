@@ -58,11 +58,20 @@
     - https://x.com/samami27/status/2129161556651024493
 - id: event-20261207-timetree-13010044
   slug: 20261207-timetree-13010044
-  date: 2026-12-07 18:00:00 +0900
-  title: 東新宿LOVE TKO
+  date: 2026-12-07 19:00:00 +0900
+  title: なんちゃらアイドル ゆるワンマン in LOVE TKO
   site: 東新宿LOVE TKO
   timetree_id: "3073656470513010044"
-  content: TBD
+  content: |
+    なんちゃらアイドル ゆるワンマン in LOVE TKO
+
+    OPEN 18:00 / START 19:00
+    charge ¥1,500
+    新曲初公開！
+  images:
+    - /events/20261207-lovetko-yuruoneman.jpg
+  sources:
+    - https://x.com/samami27/status/2129697492912800202
 - id: event-20261212-timetree-29299160
   slug: 20261212-timetree-29299160
   date: 2026-12-12 18:10:00 +0900
@@ -275,7 +284,7 @@
     - https://x.com/shibuya_lamama/status/2127666704763498541
 - id: event-20261226-timetree-06209888
   slug: 20261226-timetree-06209888
-  date: 2026-12-26 18:00:00 +0900
+  date: 2026-12-26 12:00:00 +0900
   title: GPR忘年会2026（DAY1）
   site: 新大久保EARTHDOM
   timetree_id: "3108407917406209888"
