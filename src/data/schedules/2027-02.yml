@@ -1,10 +1,39 @@
 - id: event-20270207-timetree-66134711
   slug: 20270207-timetree-66134711
-  date: 2027-02-07 18:00:00 +0900
-  title: 渋谷La.mama マミ生誕
-  site: 渋谷La.mama マミ生誕
+  date: 2027-02-07 19:00:00 +0900
+  title: 渋谷La.mama「燦燦」〜御茶海マミ生誕ライブ〜
+  site: 渋谷La.mama
   timetree_id: "3108409331566134711"
-  content: TBD
+  content: |
+    御茶海マミのお誕生日ライブ「燦燦」。
+
+    【出演】
+    CHICKEN BLOW THE IDOL
+    小日向由衣
+    オフィスカジュアルズ
+    御茶海マミ
+    なんちゃらアイドル
+
+    開場/開演　18:00/19:00
+    チケット　¥3,000＋ドリンク代
+
+    【タイムテーブル】
+    18:00 OPEN・前物販
+    19:00〜19:15 御茶海マミ
+    19:20〜19:50 CHICKEN BLOW THE IDOL
+    19:55〜20:25 小日向由衣
+    20:40〜21:10 オフィスカジュアルズ
+    21:25〜22:00 なんちゃらアイドル（アンコール込み35分）
+    22:00〜 物販
+
+    告知: https://x.com/samami27/status/2131270383202607164
+  acts:
+    - CHICKEN BLOW THE IDOL
+    - 小日向由衣
+    - オフィスカジュアルズ
+  images:
+    - /events/20270207-timetree-66134711-1.jpg
+    - /events/20270207-timetree-66134711-2.jpg
 - id: event-20270212-timetree-67570034
   slug: 20270212-timetree-67570034
   date: 2027-02-12 18:00:00 +0900
