@@ -184,15 +184,15 @@ test('breadcrumbs reserve a full row inside the flex main layout', () => {
   assert.match(source, /\.breadcrumbs\s*\{[^}]*flex:\s*0\s+0\s+100%/s);
 });
 
-test('TimeTree reschedules in JST across months without changing URLs or edited entries', () => {
+function rescheduleFixture() {
   const root = mkdtempSync(join(tmpdir(), 'nantyara-reschedule-'));
   const tool = join(root, 'tools/sync-timetree');
   writeFixture(tool, readFileSync(join(repoRoot, 'tools/sync-timetree'), 'utf8'));
   const curl = join(root, 'bin/curl');
   writeFixture(curl, '#!/bin/bash\nprintf "%s" "$PAGE"\n');
   chmodSync(curl, 0o755);
-  const run = (date: string, ...args: string[]) => {
-    const event = { id: '1234567890123456789', title: 'venue', start_at: Date.parse(date + '+09:00') };
+  const sync = (date: string, note: string, ...args: string[]) => {
+    const event = { id: '1234567890123456789', note, title: 'venue', start_at: Date.parse(date + '+09:00') };
     const result = spawnSync('bash', [tool, '--from', '2026-07-01', '--months', '2', ...args], {
       env: { ...process.env, TZ: 'UTC', PATH: join(root, 'bin') + ':' + process.env.PATH,
         PAGE: JSON.stringify({ public_events: [event] }) }, encoding: 'utf8',
@@ -203,9 +203,28 @@ test('TimeTree reschedules in JST across months without changing URLs or edited 
   const july = join(root, 'src/data/schedules/2026-07.yml');
   const august = join(root, 'src/data/schedules/2026-08.yml');
   const read = (file: string) => parse(readFileSync(file, 'utf8'));
+  const run = (date: string, ...args: string[]) => sync(date, '', ...args);
+  return { july, august, read, run, sync };
+}
+
+test('TimeTree reschedules in JST across months without changing URLs or edited entries', () => {
+  const { july, august, read, run } = rescheduleFixture();
   run('2026-07-30T19:00');
   const [original] = read(july);
   assert.equal(original.date, '2026-07-30 19:00:00 +0900');
+  const imported = readFileSync(july, 'utf8');
+  const manualTime = imported.replace('19:00:00', '21:00:00');
+  writeFileSync(july, manualTime);
+  assert.match(run('2026-07-30T19:00'), /manual review/);
+  assert.equal(readFileSync(july, 'utf8'), manualTime);
+  // 旧形式は初回の一致を確認できるまで日時変更を保留する。
+  const legacy = imported.replace(/^  timetree_synced_.*\n/gm, '');
+  writeFileSync(july, legacy);
+  assert.match(run('2026-07-31T20:00'), /manual review/);
+  assert.equal(readFileSync(july, 'utf8'), legacy);
+  run('2026-07-30T19:00', '--dry-run');
+  assert.equal(readFileSync(july, 'utf8'), legacy);
+  run('2026-07-30T19:00');
   run('2026-07-31T20:00');
   assert.equal(read(july)[0].date, '2026-07-31 20:00:00 +0900');
   run('2026-08-01T01:00', '--dry-run');
@@ -214,7 +233,7 @@ test('TimeTree reschedules in JST across months without changing URLs or edited 
   run('2026-08-01T01:00');
   run('2026-08-01T01:00');
   assert.equal(existsSync(july), false);
-  assert.deepEqual(read(august), [{ ...original, date: '2026-08-01 01:00:00 +0900' }]);
+  assert.deepEqual(read(august), [{ ...original, date: '2026-08-01 01:00:00 +0900', timetree_synced_date: '2026-08-01 01:00:00 +0900' }]);
   // 末尾だけ違う19桁のIDを含む移動先でも、既存の予定を残して日付順に並べる。
   writeFixture(july, `- id: other
   slug: other
@@ -233,4 +252,13 @@ test('TimeTree reschedules in JST across months without changing URLs or edited 
   assert.match(run('2026-07-31T19:00'), /manual review/);
   assert.equal(read(july).length, 1);
   assert.equal(readFileSync(august, 'utf8'), edited);
+});
+
+test('TimeTree can reschedule a detailed import independently of later note changes', () => {
+  const { july, august, read, sync } = rescheduleFixture();
+  sync('2026-08-01T01:00', '初回の詳細');
+  sync('2026-07-31T18:00', '延期後の詳細');
+  assert.equal(read(july)[0].date, '2026-07-31 18:00:00 +0900');
+  assert.equal(read(july)[0].content, '初回の詳細');
+  assert.equal(existsSync(august), false);
 });

@@ -39,8 +39,9 @@ for c in jq yq curl; do command -v "$c" >/dev/null || echo "MISSING: $c"; done
    - `+ <title> on <date>` … 新規追加
    - `↻ Updating content` … 既存の `content: TBD` を TimeTreeのnoteで更新
    - `⊘ Skipping duplicate` … `timetree_id` 一致でスキップ
-   - `↻ Rescheduling` … 未編集の仮予定の日時変更。月が変わっても既存のURLは維持する。
-   - `manual review` … 手動追加や詳細入力済みの予定。日時の差異を報告し、自動では移動しない。
+   - `↻ Recording sync baseline` … 既存の予定に次回の比較用の日時と本文チェックサムを記録する。
+   - `↻ Rescheduling` … 前回同期から日時・本文が未編集の予定の日時変更。月が変わっても既存のURLは維持する。
+   - `manual review` … 手動修正や同期履歴の不足などで自動移動を保留した予定。日時の差異を報告する。
    - 新規追加・更新・紐づけがすべて0件なら、その旨伝えて終了（コミット不要）。
 
 3. **本実行**（内容に納得が得られたら、`--dry-run` を外して実行）

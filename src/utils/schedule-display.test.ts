@@ -4,11 +4,12 @@ import test from 'node:test';
 import { runInNewContext } from 'node:vm';
 import { liveCandidates, scheduleExpiry } from './schedule-display.ts';
 
-test('explicit end takes precedence over the 12-hour default, including overnight', () => {
+test('only an explicit end can keep a live active beyond midnight in Japan', () => {
   const date = '2027-01-03 15:45:00 +0900';
   const end = '2027-01-03 22:00:00 +0900';
   assert.equal(scheduleExpiry({ date, end }), Date.parse(end));
-  assert.equal(scheduleExpiry({ date }), Date.parse('2027-01-04T03:45:00+09:00'));
+  assert.equal(scheduleExpiry({ date }), Date.parse('2027-01-04T00:00:00+09:00'));
+  assert.equal(scheduleExpiry({ date: '2027-01-03 08:00:00 +0900' }), Date.parse('2027-01-03T20:00:00+09:00'));
   const overnight = '2027-01-04 05:00:00 +0900';
   assert.equal(scheduleExpiry({ date, end: overnight }), Date.parse(overnight));
 });
