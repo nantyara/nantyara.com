@@ -1,9 +1,10 @@
 #!/bin/bash
 
 # TimeTree公開カレンダーからイベントをインポートして、src/data/schedules/ に追加するスクリプト
-# 既存のイベントは上書きしない
+# 前回の同期値と比較し、手動修正された日時を保護する
 
 set -e
+export TZ=Asia/Tokyo
 
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 PROJECT_DIR="$(cd "$SCRIPT_DIR/.." && pwd)"
@@ -152,20 +153,32 @@ ensure_image() {
     mv "$tmp_image" "$image_path"
 }
 
-# イベントが既存のYAMLに存在するかチェック
-event_exists() {
-    local yaml_file="$1"
-    local timetree_id="$2"  # TimeTreeのイベントID
+# 本文を二重保存せず、前回の自動取り込み後に編集されたかを判別する。
+content_checksum() {
+    printf '%s' "$1" | cksum | awk '{print $1 "-" $2}'
+}
 
-    if [[ ! -f "$yaml_file" ]]; then
-        return 1  # ファイルが存在しない = イベントも存在しない
+# 移動先を先に確定し、URLと画像の参照は維持する。
+reschedule() {
+    local source="$1" target="$2" tid="$3" date="$4" dir="$5"
+    if [[ "$source" == "$target" ]]; then
+        TID="$tid" DATE="$date" yq -i '(.[] | select(.timetree_id == strenv(TID))) |= (.date = strenv(DATE) | .timetree_synced_date = strenv(DATE)) | sort_by(.date)' "$source"
+        return
     fi
-
-    # TimeTreeのイベントIDで既存のイベントをチェック
-    local count
-    count=$(TID="$timetree_id" yq eval '.[] | select(.timetree_id != null) | select(.timetree_id == strenv(TID)) | .id' "$yaml_file" 2>/dev/null | wc -l | tr -d ' ')
-
-    [[ "$count" -gt 0 ]]
+    TID="$tid" DATE="$date" yq '[.[] | select(.timetree_id == strenv(TID)) | .date = strenv(DATE) | .timetree_synced_date = strenv(DATE)]' "$source" > "$dir/moved.yml"
+    yq -e 'length == 1' "$dir/moved.yml" >/dev/null
+    TID="$tid" yq 'del(.[] | select(.timetree_id == strenv(TID)))' "$source" > "$dir/rest.yml"
+    if [[ -f "$target" ]]; then
+        yq eval-all '[.[]] | sort_by(.date)' "$target" "$dir/moved.yml" > "$dir/target.yml"
+        mv "$dir/target.yml" "$target"
+    else
+        mv "$dir/moved.yml" "$target"
+    fi
+    if [[ "$(yq 'length' "$dir/rest.yml")" == 0 ]]; then
+        rm -- "$source"
+    else
+        mv "$dir/rest.yml" "$source"
+    fi
 }
 
 # メイン処理
@@ -263,7 +276,21 @@ main() {
     local total_adopted=0
     local total_ambiguous=0
 
-    # イベント数を取得
+    # 月をまたぐ延期も検出する。重複したIDを曖昧なまま更新しない。
+    local index="$tmp_dir/index.tsv" files=()
+    shopt -s nullglob
+    files=("$SCHEDULES_DIR"/*.yml "$SCHEDULES_DIR"/*.yaml)
+    shopt -u nullglob
+    : > "$index"
+    if (( ${#files[@]} )); then
+        yq -N -r '.[] | select(.timetree_id != null) | [.timetree_id, filename, .date] | @tsv' "${files[@]}" > "$index"
+        awk -F '\t' 'NF && seen["id:" $1]++ { print "Duplicate timetree_id: " $1 > "/dev/stderr"; exit 1 }' "$index"
+    fi
+    jq -e 'all(.[]; (.id | type == "string" and length > 0) and (.start_at | type == "number"))
+        and (length == (unique_by(.id) | length))' "$events_file" >/dev/null || {
+        echo "Invalid or duplicate TimeTree event" >&2
+        exit 1
+    }
     local events_length=$(jq 'length' "$events_file")
 
     # 各イベントを処理
@@ -292,12 +319,49 @@ main() {
         # YAML形式のイベントデータを生成
         local yaml_file="${SCHEDULES_DIR}/${year_month}.yml"
 
-        # 重複チェック（TimeTreeのイベントIDで判定）
-        if event_exists "$yaml_file" "$id"; then
+        local content="${note:-TBD}"
+        if [[ -n "$link_url" ]]; then
+            content="${content}"$'\n\n'"詳細: ${link_url}"
+        fi
+        local checksum
+        checksum=$(content_checksum "$content")
+
+        local existing_file existing_date target_file="$yaml_file"
+        IFS=$'\t' read -r existing_file existing_date <<< "$(awk -F '\t' -v tid="$id" '("id:" $1) == ("id:" tid) { print $2 "\t" $3 }' "$index")"
+        if [[ -n "$existing_file" ]]; then
+            yaml_file="$existing_file"
             local existing_content event_slug
             existing_content=$(TID="$id" yq eval '.[] | select(.timetree_id == strenv(TID)) | .content' "$yaml_file" 2>/dev/null)
             event_slug=$(TID="$id" yq eval '.[] | select(.timetree_id == strenv(TID)) | .slug' "$yaml_file" 2>/dev/null)
             local updated=false
+            local synced_date synced_checksum eligible current_checksum
+            current_checksum=$(content_checksum "$existing_content")
+            IFS=$'\t' read -r synced_date synced_checksum eligible <<< "$(
+                TID="$id" yq -r '.[] | select(.timetree_id == strenv(TID)) |
+                    [(.timetree_synced_date // "-"), (.timetree_synced_content // "-"),
+                     ((.slug | test("^[0-9]{8}-timetree-")) and .title == .site and
+                      .end == null and .time_tbd == null and .acts == null)] | @tsv' "$yaml_file"
+            )"
+            if [[ "$existing_date" != "$date_formatted" ]]; then
+                if [[ "$eligible" != true || "$synced_date" != "$existing_date" || "$synced_checksum" != "$current_checksum" ]]; then
+                    echo "Warning: manual review required for $event_slug: $existing_date → $date_formatted" >&2
+                    continue
+                fi
+                echo "  ↻ Rescheduling $event_slug: $existing_date → $date_formatted"
+                if [[ "$dry_run" == false ]]; then
+                    reschedule "$existing_file" "$target_file" "$id" "$date_formatted" "$tmp_dir"
+                    yaml_file="$target_file"
+                fi
+                updated=true
+            elif [[ "$eligible" == true && "$synced_date" == "-" && ( "$existing_content" == "$content" || "$existing_content" == "TBD" ) ]]; then
+                # 旧形式は日時の一致を確認してから次回比較用の基準を記録する。
+                echo "  ↻ Recording sync baseline: $event_slug"
+                if [[ "$dry_run" == false ]]; then
+                    TID="$id" SUM="$current_checksum" yq -i '(.[] | select(.timetree_id == strenv(TID))) |=
+                        (.timetree_synced_date = .date | .timetree_synced_content = strenv(SUM))' "$yaml_file"
+                fi
+                updated=true
+            fi
 
             # content が TBD のまま（＝インポート後に手を入れていない）イベントだけ、
             # TimeTree 側の変更を反映する。「TBD」単独でも「TBD + 詳細リンク」でも対象。
@@ -317,20 +381,11 @@ main() {
                     updated=true
                 fi
 
-                # contentを構築（noteが入っていれば反映、詳細リンクも維持）
-                local new_content="TBD"
-                if [[ -n "$note" ]]; then
-                    new_content="$note"
-                fi
-                if [[ -n "$link_url" ]]; then
-                    new_content="${new_content}"$'\n\n'"詳細: ${link_url}"
-                fi
-
-                if [[ "$new_content" != "$existing_content" ]]; then
+                if [[ "$content" != "$existing_content" && ( "$synced_checksum" == "-" || "$synced_checksum" == "$current_checksum" ) ]]; then
                     echo -e "${COLOR_YELLOW}  ↻ Updating content: $title on $date_only${COLOR_RESET}"
                     if [[ "$dry_run" == false ]]; then
-                        SLUG="$event_slug" NEW_CONTENT="$new_content" \
-                            yq eval '(.[] | select(.slug == strenv(SLUG)) | .content) = strenv(NEW_CONTENT)' -i "$yaml_file"
+                        SLUG="$event_slug" NEW_CONTENT="$content" SUM="$checksum" \
+                            yq eval '(.[] | select(.slug == strenv(SLUG))) |= (.content = strenv(NEW_CONTENT) | .timetree_synced_content = strenv(SUM))' -i "$yaml_file"
                         echo -e "${COLOR_CYAN}    → Updated from TimeTree note${COLOR_RESET}"
                     fi
                     updated=true
@@ -410,17 +465,6 @@ main() {
             fi
         fi
 
-        # contentを構築
-        if [[ -n "$note" ]]; then
-            local content="$note"
-        else
-            local content="TBD"
-        fi
-
-        if [[ -n "$link_url" ]]; then
-            content="${content}"$'\n\n'"詳細: ${link_url}"
-        fi
-
         # ラベルの表示
         local label_display=""
         if [[ -n "$label_name" ]]; then
@@ -436,8 +480,8 @@ main() {
             # 新しいイベントを一時ファイルに書き込み。外部文字列は必ずstrenv()経由で
             # YAMLへ渡し、コロン・#・引用符・改行を含む値でも構文を壊さないようにする。
             local new_event_file="${tmp_dir}/event-${slug}.yml"
-            EVENT_ID="event-${slug}" SLUG="$slug" DATE="$date_formatted" TITLE="$title" TID="$id" CONTENT="$content" \
-                yq eval -n '[{"id": strenv(EVENT_ID), "slug": strenv(SLUG), "date": strenv(DATE), "title": strenv(TITLE), "site": strenv(TITLE), "timetree_id": strenv(TID), "content": strenv(CONTENT)}]' > "$new_event_file"
+            EVENT_ID="event-${slug}" SLUG="$slug" DATE="$date_formatted" TITLE="$title" TID="$id" CONTENT="$content" SUM="$checksum" \
+                yq eval -n '[{"id": strenv(EVENT_ID), "slug": strenv(SLUG), "date": strenv(DATE), "title": strenv(TITLE), "site": strenv(TITLE), "timetree_id": strenv(TID), "timetree_synced_date": strenv(DATE), "timetree_synced_content": strenv(SUM), "content": strenv(CONTENT)}]' > "$new_event_file"
 
             # ラベルがあれば追加（配列形式）
             if [[ -n "$label_name" ]]; then
