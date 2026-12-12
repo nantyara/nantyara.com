@@ -1,4 +1,5 @@
 ---
+import { liveCandidates, scheduleExpiry } from '../utils/schedule-display';
 import Layout from '../layouts/Layout.astro';
 import ScheduleCard from '../components/ScheduleCard.astro';
 import { loadAllSchedules } from '../utils/schedules';
@@ -15,38 +16,16 @@ const schedules = [...allSchedules].sort(
   (a, b) => new Date(a.date).getTime() - new Date(b.date).getTime()
 );
 
-// 12時間ルール: 現在時刻 - 12時間を基準に「今後」を判定（クライアント側でも再計算する）
-const expireTime = Date.now() - 12 * 60 * 60 * 1000;
-
-// NEXT LIVE（直近の今後イベント）。ビルド時に1件だけ決め打ちで描画する（no-JS・SEO向けの
-// フォールバック）。日付を跨いで再ビルドなしに「次のイベント」が古くなる問題（issue #44）は、
-// 後述の nextLiveCandidates をクライアント側で再評価することで解消する。
-const nextLive = schedules.find(s => new Date(s.date).getTime() >= expireTime) ?? null;
+const now = Date.now();
+const upcomingSchedules = schedules.filter(s => scheduleExpiry(s) > now);
+const nextLive = upcomingSchedules[0] ?? null;
+const nextLiveCandidates = liveCandidates(upcomingSchedules);
 const members = parse(readFileSync('src/data/members.yml', 'utf-8')) as Array<{ name: string }>;
 const musicGroupJsonLd = stringifyStructuredData(buildMusicGroup(
   snsLinks.map((link) => link.href),
   members.map((member) => member.name),
 ));
 const webSiteJsonLd = stringifyStructuredData(buildWebSite());
-
-// パフォーマンス方針（2026-07-07）: 「今後の予定」は件数が少なく増え続けないので
-// 従来どおりサーバーで全件HTML描画する（初回表示が速く、JS無効でも見える・SEOにも強い）。
-// 一方「過去の予定」はXアーカイブ発掘で今後も増え続け、全件HTMLで送ると肥大化する一方なので、
-// 軽量JSONだけをページに埋め込み、実際のカード描画とページング（無限スクロール）はクライアント側で行う。
-// これによりネットワーク転送量・DOM要素数のどちらも「今後の予定」の件数だけに比例するようになり、
-// 過去イベントが何千件に増えてもトップページの初回表示コストは増えない。
-const upcomingSchedules = schedules.filter(s => new Date(s.date).getTime() >= expireTime);
-
-// クライアント側でNEXT LIVEを再判定するための軽量候補データ（直近5件で十分。
-// 「今後の予定」は件数が少ないという既存の設計判断を踏襲し、全件ではなく先頭数件のみ埋め込む）
-const nextLiveCandidates = upcomingSchedules.slice(0, 5).map(s => ({
-  sl: s.slug,
-  t: new Date(s.date).getTime(),
-  ti: s.title,
-  s: s.site,
-  im: s.images && s.images.length > 0 ? s.images[0] : null,
-  tbd: !!s.time_tbd,
-}));
 
 // 月ごとにグルーピング（JST基準・「今後の予定」のみ。過去分はクライアント側で同様にグルーピングする）
 const monthPartsFmt = new Intl.DateTimeFormat('ja-JP', {
@@ -108,7 +87,7 @@ const nextLiveDateFmt = (d: Date, timeTbd: boolean) => {
     <a
       class="next-live"
       href={`/events/${nextLive.slug}`}
-      data-date={new Date(nextLive.date).getTime()}
+      data-slug={nextLive.slug}
     >
       <div class="next-live-badge">
         <i class="fa-solid fa-star" aria-hidden="true"></i> NEXT LIVE
@@ -134,7 +113,7 @@ const nextLiveDateFmt = (d: Date, timeTbd: boolean) => {
       </div>
     </a>
   )}
-  <script type="application/json" id="next-live-data" set:html={stringifyStructuredData(nextLiveCandidates)}></script>
+  <script is:inline type="application/json" id="next-live-data" set:html={stringifyStructuredData(nextLiveCandidates)}></script>
 
   <div class="schedule-controls">
     <div class="filter-buttons">
@@ -190,7 +169,7 @@ const nextLiveDateFmt = (d: Date, timeTbd: boolean) => {
             {group.items.map(schedule => (
               <div
                 class="schedule-item"
-                data-date={new Date(schedule.date).getTime()}
+                data-expires={scheduleExpiry(schedule)}
                 data-title={schedule.title.toLowerCase()}
                 data-site={schedule.site.toLowerCase()}
                 data-labels={(schedule.labels ?? []).join(' ').toLowerCase()}
@@ -212,6 +191,9 @@ const nextLiveDateFmt = (d: Date, timeTbd: boolean) => {
     )}
   </div>
 
+  <div id="load-error" role="alert" hidden>
+    予定を読み込めませんでした。<button type="button">再試行</button>
+  </div>
   <div id="scroll-sentinel"></div>
 
   <div id="no-results" class="empty-state" style="display: none;">
@@ -239,14 +221,18 @@ const nextLiveDateFmt = (d: Date, timeTbd: boolean) => {
     const noResults = document.getElementById('no-results');
     const sentinel = document.getElementById('scroll-sentinel');
 
-    // 12時間ルール: クライアント側で現在時刻から再計算（ビルド時の値だと古くなるため）
-    const clientExpireTime = Date.now() - 12 * 60 * 60 * 1000;
+    const clientNow = Date.now();
+    const loadError = document.getElementById('load-error');
+    const showLoadError = (retry) => {
+      loadError.hidden = false;
+      loadError.querySelector('button').onclick = retry;
+    };
 
     // ビルドが古い場合、サーバー描画済みの「今後の予定」に終了済みイベントが残るので
     // クライアント側で間引く（NEXT LIVE の再評価と同じ理由。issue #44 と同種の問題）
     if (scheduleList) {
       scheduleList.querySelectorAll('.schedule-item').forEach((item) => {
-        if (parseInt(item.dataset.date || '0', 10) < clientExpireTime) item.remove();
+        if (Number(item.dataset.expires) <= clientNow) item.remove();
       });
       scheduleList.querySelectorAll('.month-group').forEach((group) => {
         if (!group.querySelector('.schedule-item')) group.remove();
@@ -267,14 +253,18 @@ const nextLiveDateFmt = (d: Date, timeTbd: boolean) => {
       if (allEvents) return Promise.resolve(allEvents);
       if (!allEventsPromise) {
         allEventsPromise = fetch('/events.json')
-          .then((r) => r.json())
+          .then((r) => {
+            if (!r.ok) throw new Error(String(r.status));
+            return r.json();
+          })
           .then((data) => {
-            allEvents = Array.isArray(data) ? data : [];
+            if (!Array.isArray(data)) throw new Error('Invalid events');
+            allEvents = data;
             return allEvents;
           })
           .catch(() => {
-            allEvents = [];
-            return allEvents;
+            allEventsPromise = null;
+            return null;
           });
       }
       return allEventsPromise;
@@ -422,8 +412,9 @@ const nextLiveDateFmt = (d: Date, timeTbd: boolean) => {
       const desc = currentFilter === 'past';
       const arr = (allEvents || []).filter((ev) => {
         let matchesFilter = true;
-        if (currentFilter === 'upcoming') matchesFilter = ev.t >= clientExpireTime;
-        else if (currentFilter === 'past') matchesFilter = ev.t < clientExpireTime;
+        const expires = ev.expires ?? ev.t + 12 * 60 * 60 * 1000;
+        if (currentFilter === 'upcoming') matchesFilter = expires > clientNow;
+        else if (currentFilter === 'past') matchesFilter = expires <= clientNow;
         const haystack = `${ev.ti} ${ev.s} ${(ev.l || []).join(' ')}`.toLowerCase();
         const matchesSearch = !searchTerm || haystack.includes(searchTerm);
         return matchesFilter && matchesSearch;
@@ -506,6 +497,7 @@ const nextLiveDateFmt = (d: Date, timeTbd: boolean) => {
     // （年月ジャンプ機能）のためのもの。フィルタボタン等の通常呼び出しは戻り値を無視してよい。
     const render = () => {
       if (!scheduleList) return Promise.resolve();
+      loadError.hidden = true;
       const searchTerm = searchInput ? searchInput.value.toLowerCase().trim() : '';
 
       if (currentFilter === 'upcoming') {
@@ -527,13 +519,19 @@ const nextLiveDateFmt = (d: Date, timeTbd: boolean) => {
 
       const requestFilter = currentFilter;
       const requestSearch = searchTerm;
-      return ensureAllEventsLoaded().then(() => {
+      return ensureAllEventsLoaded().then((events) => {
         // 取得中にユーザーがフィルタや検索語を変えていたら、この結果は捨てて最新の render() に任せる
         const stillCurrentSearch = searchInput ? searchInput.value.toLowerCase().trim() : '';
         if (currentFilter !== requestFilter || stillCurrentSearch !== requestSearch) return;
 
         scheduleList.innerHTML = '';
         sectionsByKey.clear();
+        if (!events) {
+          filteredSorted = [];
+          renderedCount = 0;
+          showLoadError(render);
+          return;
+        }
         filteredSorted = computeFiltered(requestSearch);
         renderedCount = 0;
         renderNextBatch();
@@ -605,8 +603,13 @@ const nextLiveDateFmt = (d: Date, timeTbd: boolean) => {
 
     const openMonthJump = (preferredKey) => {
       if (!monthJumpOverlay || !monthJumpSelect) return;
+      loadError.hidden = true;
       monthJumpLastFocused = document.activeElement;
       ensureAllEventsLoaded().then((events) => {
+        if (!events) {
+          showLoadError(() => openMonthJump(preferredKey));
+          return;
+        }
         if (!monthJumpKeysCache) {
           const labelByKey = new Map();
           events.forEach((ev) => {
@@ -698,27 +701,25 @@ const nextLiveDateFmt = (d: Date, timeTbd: boolean) => {
       });
     }
 
-    // NEXT LIVE: サーバー描画は決め打ちのため、日付を跨いで再ビルドされないまま表示中の
-    // イベントが終了すると、次の予定に自動で切り替わらない問題があった（issue #44）。
-    // 候補データ（直近5件、next-live-data）をクライアントで再評価し、サーバー描画と
-    // 異なるイベントが選ばれた場合のみDOMを書き換えて解消する。
+    // ビルド後に終了した公演を飛ばし、表示中も期限に合わせて切り替える。
     const hero = document.querySelector('.next-live');
     const nextLiveDataEl = document.getElementById('next-live-data');
-    if (hero && nextLiveDataEl) {
-      let candidates = [];
-      try {
-        candidates = JSON.parse(nextLiveDataEl.textContent || '[]');
-      } catch (e) {
-        candidates = [];
-      }
-      const pickExpire = Date.now() - 12 * 60 * 60 * 1000;
-      const picked = candidates.find((ev) => ev.t >= pickExpire) || null;
-
+    const countdown = document.getElementById('next-live-countdown');
+    const candidates = JSON.parse(nextLiveDataEl?.textContent || '[]');
+    let refreshTimer;
+    const refreshLive = () => {
+      if (!hero || !countdown) return;
+      clearTimeout(refreshTimer);
+      const now = Date.now();
+      const picked = candidates.find((ev) => ev.expires > now);
       if (!picked) {
         hero.style.display = 'none';
-      } else if (String(picked.t) !== hero.dataset.date) {
+        return;
+      }
+      hero.style.display = '';
+      if (picked.sl !== hero.dataset.slug) {
         hero.href = `/events/${picked.sl}`;
-        hero.dataset.date = String(picked.t);
+        hero.dataset.slug = picked.sl;
 
         const dateEl = hero.querySelector('.next-live-date');
         if (dateEl) {
@@ -753,53 +754,38 @@ const nextLiveDateFmt = (d: Date, timeTbd: boolean) => {
           flyerEl.remove();
         }
       }
-    }
 
-    // NEXT LIVE カウントダウン
-    const countdown = document.getElementById('next-live-countdown');
-    if (hero && countdown) {
-      const eventTime = parseInt(hero.dataset.date || '0');
-      const now = Date.now();
+      const eventTime = picked.t;
+      countdown.classList.remove('today');
       const jstDay = (t) => new Date(t).toLocaleDateString('ja-JP', { timeZone: 'Asia/Tokyo' });
       const THREE_DAYS_MS = 3 * 24 * 60 * 60 * 1000;
-      if (eventTime < clientExpireTime) {
-        // ビルドが古くてイベントが終わっている場合は隠す
-        hero.style.display = 'none';
-      } else if (jstDay(eventTime) === jstDay(now)) {
+      const remaining = eventTime - now;
+      let delay = 60000;
+      if (jstDay(eventTime) === jstDay(now)) {
         countdown.textContent = '🎤 本日開催!';
         countdown.classList.add('today');
-      } else if (eventTime - now < THREE_DAYS_MS) {
-        // 残り3日を切ったら日・時・分・秒まで毎秒カウントダウン表示
-        let timer;
-        const tick = () => {
-          const remaining = eventTime - Date.now();
-          if (remaining <= 0) {
-            countdown.textContent = '🎤 開演中!';
-            countdown.classList.add('today');
-            if (timer) clearInterval(timer);
-            return;
-          }
-          const d = Math.floor(remaining / (24 * 60 * 60 * 1000));
-          const h = Math.floor((remaining % (24 * 60 * 60 * 1000)) / (60 * 60 * 1000));
-          const m = Math.floor((remaining % (60 * 60 * 1000)) / (60 * 1000));
-          const s = Math.floor((remaining % (60 * 1000)) / 1000);
-          if (d > 0) {
-            countdown.textContent = `あと ${d}日 ${h}時間 ${m}分 ${s}秒`;
-          } else if (h > 0) {
-            countdown.textContent = `あと ${h}時間 ${m}分 ${s}秒`;
-          } else if (m > 0) {
-            countdown.textContent = `あと ${m}分 ${s}秒`;
-          } else {
-            countdown.textContent = `あと ${s}秒`;
-          }
-        };
-        tick();
-        timer = setInterval(tick, 1000);
+      } else if (remaining <= 0) {
+        countdown.textContent = '🎤 開演中!';
+        countdown.classList.add('today');
+      } else if (remaining < THREE_DAYS_MS && !picked.tbd) {
+        const d = Math.floor(remaining / 86400000);
+        const h = Math.floor(remaining / 3600000) % 24;
+        const m = Math.floor(remaining / 60000) % 60;
+        const seconds = Math.floor(remaining / 1000) % 60;
+        const days = d ? `${d}日 ` : '';
+        const hours = d || h ? `${h}時間 ` : '';
+        const minutes = d || h || m ? `${m}分 ` : '';
+        countdown.textContent = `あと ${days}${hours}${minutes}${seconds}秒`;
+        delay = 1000;
       } else {
-        const days = Math.ceil((eventTime - now) / (24 * 60 * 60 * 1000));
-        countdown.textContent = `あと ${days}日`;
+        countdown.textContent = `あと ${Math.ceil(remaining / 86400000)}日`;
       }
-    }
+      refreshTimer = setTimeout(refreshLive, Math.min(delay, picked.expires - now));
+    };
+    refreshLive();
+    document.addEventListener('visibilitychange', () => {
+      if (!document.hidden) refreshLive();
+    });
 
     // 初期表示
     applyFilter();

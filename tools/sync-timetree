@@ -4,6 +4,7 @@
 # 既存のイベントは上書きしない
 
 set -e
+export TZ=Asia/Tokyo
 
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 PROJECT_DIR="$(cd "$SCRIPT_DIR/.." && pwd)"
@@ -152,20 +153,27 @@ ensure_image() {
     mv "$tmp_image" "$image_path"
 }
 
-# イベントが既存のYAMLに存在するかチェック
-event_exists() {
-    local yaml_file="$1"
-    local timetree_id="$2"  # TimeTreeのイベントID
-
-    if [[ ! -f "$yaml_file" ]]; then
-        return 1  # ファイルが存在しない = イベントも存在しない
+# 移動先を先に確定し、URLと画像の参照は維持する。
+reschedule() {
+    local source="$1" target="$2" tid="$3" date="$4" dir="$5"
+    if [[ "$source" == "$target" ]]; then
+        TID="$tid" DATE="$date" yq -i '(.[] | select(.timetree_id == strenv(TID)) | .date) = strenv(DATE) | sort_by(.date)' "$source"
+        return
     fi
-
-    # TimeTreeのイベントIDで既存のイベントをチェック
-    local count
-    count=$(TID="$timetree_id" yq eval '.[] | select(.timetree_id != null) | select(.timetree_id == strenv(TID)) | .id' "$yaml_file" 2>/dev/null | wc -l | tr -d ' ')
-
-    [[ "$count" -gt 0 ]]
+    TID="$tid" DATE="$date" yq '[.[] | select(.timetree_id == strenv(TID)) | .date = strenv(DATE)]' "$source" > "$dir/moved.yml"
+    yq -e 'length == 1' "$dir/moved.yml" >/dev/null
+    TID="$tid" yq 'del(.[] | select(.timetree_id == strenv(TID)))' "$source" > "$dir/rest.yml"
+    if [[ -f "$target" ]]; then
+        yq eval-all '[.[]] | sort_by(.date)' "$target" "$dir/moved.yml" > "$dir/target.yml"
+        mv "$dir/target.yml" "$target"
+    else
+        mv "$dir/moved.yml" "$target"
+    fi
+    if [[ "$(yq 'length' "$dir/rest.yml")" == 0 ]]; then
+        rm -- "$source"
+    else
+        mv "$dir/rest.yml" "$source"
+    fi
 }
 
 # メイン処理
@@ -263,7 +271,21 @@ main() {
     local total_adopted=0
     local total_ambiguous=0
 
-    # イベント数を取得
+    # 月をまたぐ延期も検出する。重複したIDを曖昧なまま更新しない。
+    local index="$tmp_dir/index.tsv" files=()
+    shopt -s nullglob
+    files=("$SCHEDULES_DIR"/*.yml "$SCHEDULES_DIR"/*.yaml)
+    shopt -u nullglob
+    : > "$index"
+    if (( ${#files[@]} )); then
+        yq -N -r '.[] | select(.timetree_id != null) | [.timetree_id, filename, .date] | @tsv' "${files[@]}" > "$index"
+        awk -F '\t' 'NF && seen["id:" $1]++ { print "Duplicate timetree_id: " $1 > "/dev/stderr"; exit 1 }' "$index"
+    fi
+    jq -e 'all(.[]; (.id | type == "string" and length > 0) and (.start_at | type == "number"))
+        and (length == (unique_by(.id) | length))' "$events_file" >/dev/null || {
+        echo "Invalid or duplicate TimeTree event" >&2
+        exit 1
+    }
     local events_length=$(jq 'length' "$events_file")
 
     # 各イベントを処理
@@ -292,12 +314,30 @@ main() {
         # YAML形式のイベントデータを生成
         local yaml_file="${SCHEDULES_DIR}/${year_month}.yml"
 
-        # 重複チェック（TimeTreeのイベントIDで判定）
-        if event_exists "$yaml_file" "$id"; then
+        local existing_file existing_date target_file="$yaml_file"
+        IFS=$'\t' read -r existing_file existing_date <<< "$(awk -F '\t' -v tid="$id" '("id:" $1) == ("id:" tid) { print $2 "\t" $3 }' "$index")"
+        if [[ -n "$existing_file" ]]; then
+            yaml_file="$existing_file"
             local existing_content event_slug
             existing_content=$(TID="$id" yq eval '.[] | select(.timetree_id == strenv(TID)) | .content' "$yaml_file" 2>/dev/null)
             event_slug=$(TID="$id" yq eval '.[] | select(.timetree_id == strenv(TID)) | .slug' "$yaml_file" 2>/dev/null)
             local updated=false
+            if [[ "$existing_date" != "$date_formatted" ]]; then
+                # 手動追加・詳細入力済み・終了日時指定済みの予定は移動しない。
+                if ! TID="$id" yq -e '.[] | select(.timetree_id == strenv(TID)) |
+                    ((.slug | test("^[0-9]{8}-timetree-")) and .title == .site and
+                     (.content | test("^TBD(\n\n詳細: [^\n]+)?\n?$")) and
+                     .end == null and .time_tbd == null and .acts == null)' "$yaml_file" >/dev/null; then
+                    echo "Warning: manual review required for $event_slug: $existing_date → $date_formatted" >&2
+                    continue
+                fi
+                echo "  ↻ Rescheduling $event_slug: $existing_date → $date_formatted"
+                if [[ "$dry_run" == false ]]; then
+                    reschedule "$existing_file" "$target_file" "$id" "$date_formatted" "$tmp_dir"
+                    yaml_file="$target_file"
+                fi
+                updated=true
+            fi
 
             # content が TBD のまま（＝インポート後に手を入れていない）イベントだけ、
             # TimeTree 側の変更を反映する。「TBD」単独でも「TBD + 詳細リンク」でも対象。

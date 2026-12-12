@@ -1,3 +1,4 @@
+import { scheduleExpiry } from '../utils/schedule-display';
 import type { APIRoute } from 'astro';
 import { loadAllSchedules } from '../utils/schedules';
 
@@ -10,6 +11,7 @@ export const GET: APIRoute = () => {
   const schedules = loadAllSchedules();
   const data = schedules.map((s: any) => ({
     t: new Date(s.date).getTime(),
+    expires: scheduleExpiry(s),
     ti: s.title,
     s: s.site,
     sl: s.slug,

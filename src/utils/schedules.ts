@@ -1,6 +1,6 @@
 import { readFileSync, readdirSync } from 'node:fs';
 import { parse } from 'yaml';
-import { resolveVenue } from './venues';
+import { resolveVenue } from './venues.ts';
 
 // ビルド時、動的ルート（events/[slug].astro 等）はイベント数分（1000件超）ページを生成するため、
 // メモ化なしだと毎ページ生成のたびに全YAMLファイルを再読み込み・再パースしてしまい、

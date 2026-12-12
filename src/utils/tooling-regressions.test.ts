@@ -93,7 +93,10 @@ test('validate-yaml rejects fields that would crash schedule rendering', () => {
   date: 2026-02-30 19:00:00 +2460
   title: test
   site: test venue
+  timetree_id: shared
   labels: not-an-array
+- id: second
+  timetree_id: shared
 `);
   writeFixture(join(root, 'src/data/venues.yml'), '- id: test\n  name: test venue\n');
   writeFixture(join(root, 'src/data/releases.yml'), `- id: release-test
@@ -116,6 +119,7 @@ test('validate-yaml rejects fields that would crash schedule rendering', () => {
     encoding: 'utf8',
   });
   assert.notEqual(result.status, 0);
+  assert.match(result.stderr, /timetree_id/);
   assert.match(result.stderr, /content/);
   assert.match(result.stderr, /labels/);
   assert.match(result.stderr, /日付形式/);
@@ -178,4 +182,55 @@ fi
 test('breadcrumbs reserve a full row inside the flex main layout', () => {
   const source = readFileSync(join(repoRoot, 'src/components/Breadcrumbs.astro'), 'utf8');
   assert.match(source, /\.breadcrumbs\s*\{[^}]*flex:\s*0\s+0\s+100%/s);
+});
+
+test('TimeTree reschedules in JST across months without changing URLs or edited entries', () => {
+  const root = mkdtempSync(join(tmpdir(), 'nantyara-reschedule-'));
+  const tool = join(root, 'tools/sync-timetree');
+  writeFixture(tool, readFileSync(join(repoRoot, 'tools/sync-timetree'), 'utf8'));
+  const curl = join(root, 'bin/curl');
+  writeFixture(curl, '#!/bin/bash\nprintf "%s" "$PAGE"\n');
+  chmodSync(curl, 0o755);
+  const run = (date: string, ...args: string[]) => {
+    const event = { id: '1234567890123456789', title: 'venue', start_at: Date.parse(date + '+09:00') };
+    const result = spawnSync('bash', [tool, '--from', '2026-07-01', '--months', '2', ...args], {
+      env: { ...process.env, TZ: 'UTC', PATH: join(root, 'bin') + ':' + process.env.PATH,
+        PAGE: JSON.stringify({ public_events: [event] }) }, encoding: 'utf8',
+    });
+    assert.equal(result.status, 0, result.stderr || result.stdout);
+    return result.stdout + result.stderr;
+  };
+  const july = join(root, 'src/data/schedules/2026-07.yml');
+  const august = join(root, 'src/data/schedules/2026-08.yml');
+  const read = (file: string) => parse(readFileSync(file, 'utf8'));
+  run('2026-07-30T19:00');
+  const [original] = read(july);
+  assert.equal(original.date, '2026-07-30 19:00:00 +0900');
+  run('2026-07-31T20:00');
+  assert.equal(read(july)[0].date, '2026-07-31 20:00:00 +0900');
+  run('2026-08-01T01:00', '--dry-run');
+  assert.equal(existsSync(august), false);
+  assert.equal(read(july).length, 1);
+  run('2026-08-01T01:00');
+  run('2026-08-01T01:00');
+  assert.equal(existsSync(july), false);
+  assert.deepEqual(read(august), [{ ...original, date: '2026-08-01 01:00:00 +0900' }]);
+  // 末尾だけ違う19桁のIDを含む移動先でも、既存の予定を残して日付順に並べる。
+  writeFixture(july, `- id: other
+  slug: other
+  title: other
+  site: other
+  date: 2026-07-31 23:00:00 +0900
+  timetree_id: "1234567890123456788"
+  content: manual
+`);
+  run('2026-07-31T18:00');
+  assert.deepEqual(read(july).map((e: any) => e.id), [original.id, 'other']);
+  run('2026-08-01T01:00');
+  assert.deepEqual(read(july).map((e: any) => e.id), ['other']);
+  const edited = readFileSync(august, 'utf8').replace('TBD', 'manual');
+  writeFileSync(august, edited);
+  assert.match(run('2026-07-31T19:00'), /manual review/);
+  assert.equal(read(july).length, 1);
+  assert.equal(readFileSync(august, 'utf8'), edited);
 });

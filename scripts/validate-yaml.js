@@ -245,6 +245,7 @@ if (existsSync(schedulesDir)) {
   const unknownSites = new Map();
 
   const idMap = new Map();
+  const timeTreeIds = new Map();
   const slugMap = new Map();
   const dayVenueMap = new Map();
 
@@ -257,6 +258,13 @@ if (existsSync(schedulesDir)) {
       } else {
         idMap.set(schedule.id, schedule);
       }
+    }
+
+    if (schedule.timetree_id != null) {
+      const key = String(schedule.timetree_id);
+      const prev = timeTreeIds.get(key);
+      if (prev) logError('重複エラー', `timetree_id "${key}" が重複しています: ${prev._file} と ${schedule._file}`);
+      timeTreeIds.set(key, schedule);
     }
 
     // Slug重複チェック
