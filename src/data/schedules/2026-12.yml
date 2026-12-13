@@ -1,12 +1,15 @@
 - id: event-20261201-timetree-57323456
   slug: 20261201-timetree-57323456
   date: 2026-12-01 18:00:00 +0900
-  title: 新宿めたもるふぉーぜ
+  title: 御茶海マミ バーイベント
   site: 新宿めたもるふぉーぜ
   timetree_id: "3108390821557323456"
-  content: TBD
+  content: |
+    歌舞伎町めたもるふぉーぜで開催する御茶海マミのソロバーイベント。
   labels:
     - マミソロ
+  sources:
+    - https://x.com/samami27/status/2130553350970302725
 - id: event-20261202-timetree-60766937
   slug: 20261202-timetree-60766937
   date: 2026-12-02 19:00:00 +0900
@@ -27,6 +30,19 @@
     19:30〜20:05 sommeil sommeil
     20:10〜20:45 なんちゃらアイドル
     20:50～21:25 S.B.Q.アイドル
+- id: event-20261205-mami-kagurazaka
+  slug: 20261205-mami-kagurazaka
+  date: 2026-12-05 00:00:00 +0900
+  time_tbd: true
+  title: 御茶海マミポートレイトin神楽坂あたり
+  site: Studio S.B.Q
+  labels:
+    - マミソロ
+  content: |
+    神楽坂周辺での屋外ポートレイト撮影会。Studio S.B.Qでの撮影も可。
+    詳細：https://studio.sbq.info/events/mami1205
+  sources:
+    - https://x.com/samami27/status/2130553350970302725
 - id: event-20261206-timetree-78581255
   slug: 20261206-timetree-78581255
   date: 2026-12-06 13:00:00 +0900
@@ -143,15 +159,28 @@
   timetree_id: "3108392698105710298"
 - id: event-20261214-timetree-67377512
   slug: 20261214-timetree-67377512
-  date: 2026-12-14 18:00:00 +0900
-  title: 東新宿LOVE TKO
+  date: 2026-12-14 19:00:00 +0900
+  title: 隔月刊御茶海マミ 12月号（vol.12）
   site: 東新宿LOVE TKO
   timetree_id: "3073656625467377512"
-  content: TBD
+  content: |
+    開場 18:00 / 開演 19:00
+    料金 1,500円（ドリンク別）
+
+    【タイムテーブル】
+    19:00　S.B.Q.
+    19:20　ぬる
+    20:15　御茶海マミ
+    21:00　みさぬるコラボ
   images:
-    - /events/20261214-timetree-67377512.jpg
+    - /events/20261214-ochamami-vol12.jpg
   labels:
     - マミソロ
+  acts:
+    - S.B.Q.
+    - ぬる
+  sources:
+    - https://x.com/samami27/status/2131025224800043460
 - id: event-20261215-timetree-65971750
   slug: 20261215-timetree-65971750
   date: 2026-12-15 18:00:00 +0900
@@ -248,10 +277,16 @@
 - id: event-20261224-timetree-75884385
   slug: 20261224-timetree-75884385
   date: 2026-12-24 11:00:00 +0900
-  title: 新宿ポトレ(集合めたもるふぉーぜ)
-  site: 新宿ポトレ(集合めたもるふぉーぜ)
+  title: クリスマスポトレ！
+  site: 歌舞伎町めたもるふぉーぜ
   timetree_id: "3108396908775884385"
-  content: TBD
+  content: |
+    御茶海マミ・あおはるのポートレイト撮影会。受付はBARめたもるふぉーぜ。
+    各モデルとも11時、13時、14時、15時、16時、17時開始の全6枠。各枠10,000円。両モデルとも完売。
+    御茶海マミ：https://studio.sbq.info/events/1225mami
+    あおはる：https://studio.sbq.info/events/ao1225
+  sources:
+    - https://x.com/samami27/status/2130553350970302725
 - id: event-20261225-timetree-22230753
   slug: 20261225-timetree-22230753
   date: 2026-12-25 19:00:00 +0900
@@ -317,17 +352,57 @@
 - id: event-20261227-timetree-13317114
   slug: 20261227-timetree-13317114
   date: 2026-12-27 12:00:00 +0900
-  title: S.B.Q.個人撮影会
-  site: S.B.Q.個人撮影会
+  end: 2026-12-27 21:45:00 +0900
+  title: 御茶海マミ・あおはる 個人撮影会
+  site: Studio S.B.Q
   timetree_id: "3108398878513317114"
-  content: TBD
+  content: |
+    御茶海マミ、あおはるそれぞれの個人撮影会。両モデルとも全枠完売。
+    12:00から21:00まで毎時開始、各45分・各モデル10枠。
+    各枠10,000円、動画4,000円。
+    御茶海マミ：https://studio.sbq.info/events/mami20261227
+    あおはる：https://studio.sbq.info/events/ao20261227
+  sources:
+    - https://x.com/nantyaraidol/status/2130762042491728118
+    - https://x.com/nantyaraidol/status/2131017842229416220
 - id: event-20261229-timetree-86506975
   slug: 20261229-timetree-86506975
-  date: 2026-12-29 19:00:00 +0900
-  title: 蒲田オッタンタ
+  date: 2026-12-29 17:00:00 +0900
+  title: 2026 OTTANTA SPECIAL
   site: 蒲田オッタンタ
   timetree_id: "3108399188086506975"
-  content: TBD
+  content: |
+    オッタンタ恒例の年末締めくくりライブ。
+    17:00〜深夜 / 1,500円（1ドリンク付き）
+    出演者一覧はフライヤー裏面に掲載。
+    詳細：https://studio80.org/archives/21392
+  images:
+    - /events/20261229-ottanta-special.jpg
+    - /events/20261229-ottanta-special-acts.jpg
+  acts:
+    - Ami
+    - 梅隅二人組
+    - 香栄
+    - ザラザラフィルター
+    - タダフジカ
+    - chuppie chappar's
+    - fob
+    - プラスティック チカバンド
+    - 幕内玉怪力
+    - 幽霊会社みちづれ
+    - 6-1 Live house shinagawa
+    - 池たこ倶楽部バンド
+    - お猿の小石
+    - コナミカツオ
+    - 渋谷系蒲田部
+    - TAP JAM
+    - 冬みかんとラッキーカムカム
+    - PUNSUCA
+    - みんなモンキー
+    - 吉村政信
+    - 梅澤
+  sources:
+    - https://x.com/samami27/status/2130553350970302725
 - id: event-20261231-lamama
   slug: 20261231-lamama
   date: 2026-12-31 20:30:00 +0900
