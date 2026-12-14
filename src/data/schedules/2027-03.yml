@@ -7,6 +7,8 @@
   content: TBD
   labels:
     - マミソロ
+  timetree_synced_date: 2027-03-03 19:00:00 +0900
+  timetree_synced_content: 3652591102-3
 - id: event-20270310-timetree-77118551
   slug: 20270310-timetree-77118551
   date: 2027-03-10 18:00:00 +0900
@@ -14,6 +16,8 @@
   site: 大塚Welcome back
   timetree_id: "3108412432977118551"
   content: TBD
+  timetree_synced_date: 2027-03-10 18:00:00 +0900
+  timetree_synced_content: 3652591102-3
 - id: event-20270315-timetree-63520711
   slug: 20270315-timetree-63520711
   date: 2027-03-15 18:00:00 +0900
@@ -21,6 +25,8 @@
   site: 東新宿LOVE TKO
   timetree_id: "3108412611763520711"
   content: ソメソメツーマン
+  timetree_synced_date: 2027-03-15 18:00:00 +0900
+  timetree_synced_content: 1013633807-24
 - id: event-20270320-timetree-71232651
   slug: 20270320-timetree-71232651
   date: 2027-03-20 16:00:00 +0900
@@ -28,6 +34,8 @@
   site: ライブ予定
   timetree_id: "3108428504971232651"
   content: TBD
+  timetree_synced_date: 2027-03-20 16:00:00 +0900
+  timetree_synced_content: 3652591102-3
 - id: event-20270325-timetree-73391266
   slug: 20270325-timetree-73391266
   date: 2027-03-25 18:00:00 +0900
@@ -35,3 +43,5 @@
   site: 渋谷La.mama
   timetree_id: "3108412967373391266"
   content: TBD
+  timetree_synced_date: 2027-03-25 18:00:00 +0900
+  timetree_synced_content: 3652591102-3

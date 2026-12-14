@@ -5,6 +5,8 @@
   site: 渋谷La.mama
   timetree_id: "3108418350729020837"
   content: TBD
+  timetree_synced_date: 2027-11-18 18:00:00 +0900
+  timetree_synced_content: 3652591102-3
 - id: event-20271120-timetree-84139239
   slug: 20271120-timetree-84139239
   date: 2027-11-20 10:00:00 +0900
@@ -12,3 +14,5 @@
   site: 渋谷La.mama
   timetree_id: "3108418599384139239"
   content: TBD
+  timetree_synced_date: 2027-11-20 10:00:00 +0900
+  timetree_synced_content: 3652591102-3

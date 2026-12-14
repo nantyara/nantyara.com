@@ -152,6 +152,8 @@
     - /events/20261214-timetree-67377512.jpg
   labels:
     - マミソロ
+  timetree_synced_date: 2026-12-14 18:00:00 +0900
+  timetree_synced_content: 3652591102-3
 - id: event-20261215-timetree-65971750
   slug: 20261215-timetree-65971750
   date: 2026-12-15 18:00:00 +0900
@@ -161,6 +163,8 @@
   content: TBD
   labels:
     - あおはるソロ
+  timetree_synced_date: 2026-12-15 18:00:00 +0900
+  timetree_synced_content: 3652591102-3
 - id: event-20261216-timetree-36166912
   slug: 20261216-timetree-36166912
   date: 2026-12-16 19:00:00 +0900
@@ -252,6 +256,8 @@
   site: 新宿ポトレ(集合めたもるふぉーぜ)
   timetree_id: "3108396908775884385"
   content: TBD
+  timetree_synced_date: 2026-12-24 11:00:00 +0900
+  timetree_synced_content: 3652591102-3
 - id: event-20261225-timetree-22230753
   slug: 20261225-timetree-22230753
   date: 2026-12-25 19:00:00 +0900
@@ -321,6 +327,8 @@
   site: S.B.Q.個人撮影会
   timetree_id: "3108398878513317114"
   content: TBD
+  timetree_synced_date: 2026-12-27 12:00:00 +0900
+  timetree_synced_content: 3652591102-3
 - id: event-20261229-timetree-86506975
   slug: 20261229-timetree-86506975
   date: 2026-12-29 19:00:00 +0900
@@ -328,6 +336,8 @@
   site: 蒲田オッタンタ
   timetree_id: "3108399188086506975"
   content: TBD
+  timetree_synced_date: 2026-12-29 19:00:00 +0900
+  timetree_synced_content: 3652591102-3
 - id: event-20261231-lamama
   slug: 20261231-lamama
   date: 2026-12-31 20:30:00 +0900

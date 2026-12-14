@@ -46,6 +46,8 @@
   site: 渋谷La.mama
   timetree_id: "3112584712846198304"
   content: TBD
+  timetree_synced_date: 2027-01-04 19:00:00 +0900
+  timetree_synced_content: 3652591102-3
 - id: event-20270105-timetree-93182614
   slug: 20270105-timetree-93182614
   date: 2027-01-05 18:00:00 +0900
@@ -53,6 +55,8 @@
   site: 新宿めたもるふぉーぜ
   timetree_id: "3108405044593182614"
   content: TBD
+  timetree_synced_date: 2027-01-05 18:00:00 +0900
+  timetree_synced_content: 3652591102-3
 - id: event-20270110-timetree-92449568
   slug: 20270110-timetree-92449568
   date: 2027-01-10 11:00:00 +0900
@@ -101,6 +105,8 @@
   content: TBD
   labels:
     - マミソロ
+  timetree_synced_date: 2027-01-11 18:00:00 +0900
+  timetree_synced_content: 3652591102-3
 - id: event-20270112-timetree-21122460
   slug: 20270112-timetree-21122460
   date: 2027-01-12 18:00:00 +0900
@@ -110,6 +116,8 @@
   content: TBD
   labels:
     - マミソロ
+  timetree_synced_date: 2027-01-12 18:00:00 +0900
+  timetree_synced_content: 3652591102-3
 - id: event-20270115-timetree-19935721
   slug: 20270115-timetree-19935721
   date: 2027-01-15 19:00:00 +0900
@@ -117,6 +125,8 @@
   site: 大森風に吹かれて
   timetree_id: "3108420219819935721"
   content: TBD
+  timetree_synced_date: 2027-01-15 19:00:00 +0900
+  timetree_synced_content: 3652591102-3
 - id: event-20270118-timetree-35106169
   slug: 20270118-timetree-35106169
   date: 2027-01-18 18:00:00 +0900
@@ -124,6 +134,8 @@
   site: 東新宿LOVE TKO
   timetree_id: "3108405957735106169"
   content: ソメソメツーマン
+  timetree_synced_date: 2027-01-18 18:00:00 +0900
+  timetree_synced_content: 1013633807-24
 - id: event-20270119-timetree-94551808
   slug: 20270119-timetree-94551808
   date: 2027-01-19 18:00:00 +0900
@@ -133,6 +145,8 @@
   content: TBD
   labels:
     - あおはるソロ
+  timetree_synced_date: 2027-01-19 18:00:00 +0900
+  timetree_synced_content: 3652591102-3
 - id: event-20270121-welcomeback
   slug: 20270121-welcomeback
   date: 2027-01-21 18:45:00 +0900
@@ -168,6 +182,8 @@
   site: S.B.Q.個人撮影会
   timetree_id: "3118374834921424829"
   content: TBD
+  timetree_synced_date: 2027-01-23 12:00:00 +0900
+  timetree_synced_content: 3652591102-3
 - id: event-20270127-timetree-83841322
   slug: 20270127-timetree-83841322
   date: 2027-01-27 06:00:00 +0900
@@ -175,6 +191,8 @@
   site: 渋谷La.mama なんちゃら13周年
   timetree_id: "3108407080583841322"
   content: TBD
+  timetree_synced_date: 2027-01-27 06:00:00 +0900
+  timetree_synced_content: 3652591102-3
 - id: event-20270128-timetree-19202182
   slug: 20270128-timetree-19202182
   date: 2027-01-28 18:00:00 +0900
@@ -182,6 +200,8 @@
   site: 渋谷La.mama
   timetree_id: "3108407190919202182"
   content: TBD
+  timetree_synced_date: 2027-01-28 18:00:00 +0900
+  timetree_synced_content: 3652591102-3
 - id: event-20270129-timetree-72900814
   slug: 20270129-timetree-72900814
   date: 2027-01-30 18:30:00 +0900
@@ -214,3 +234,5 @@
   content: 2公演ある
   images:
     - /events/20270131-timetree-39032791.jpg
+  timetree_synced_date: 2027-01-31 12:00:00 +0900
+  timetree_synced_content: 1517535580-13

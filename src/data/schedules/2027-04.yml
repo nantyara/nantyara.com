@@ -5,6 +5,8 @@
   site: イベント予定
   timetree_id: "3108428768969115399"
   content: TBD
+  timetree_synced_date: 2027-04-04 10:00:00 +0900
+  timetree_synced_content: 3652591102-3
 - id: event-20270409-timetree-50859911
   slug: 20270409-timetree-50859911
   date: 2027-04-09 18:00:00 +0900
@@ -12,6 +14,8 @@
   site: 池袋LIVE INN ROSA
   timetree_id: "3108413519150859911"
   content: TBD
+  timetree_synced_date: 2027-04-09 18:00:00 +0900
+  timetree_synced_content: 3652591102-3
 - id: event-20270411-timetree-96464180
   slug: 20270411-timetree-96464180
   date: 2027-04-11 18:00:00 +0900
@@ -19,6 +23,8 @@
   site: 下北沢モナレコード
   timetree_id: "3108414191296464180"
   content: TBD
+  timetree_synced_date: 2027-04-11 18:00:00 +0900
+  timetree_synced_content: 3652591102-3
 - id: event-20270414-timetree-45091426
   slug: 20270414-timetree-45091426
   date: 2027-04-14 19:00:00 +0900
@@ -26,6 +32,8 @@
   site: 蒲田オッタンタ
   timetree_id: "3108414665345091426"
   content: DJ
+  timetree_synced_date: 2027-04-14 19:00:00 +0900
+  timetree_synced_content: 3972589148-2
 - id: event-20270417-timetree-20531266
   slug: 20270417-timetree-20531266
   date: 2027-04-17 18:30:00 +0900
@@ -59,3 +67,5 @@
   site: 渋谷La.mama
   timetree_id: "3108414952017380779"
   content: TBD
+  timetree_synced_date: 2027-04-28 18:00:00 +0900
+  timetree_synced_content: 3652591102-3

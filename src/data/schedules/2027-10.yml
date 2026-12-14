@@ -5,6 +5,8 @@
   site: 蒲田オッタンタ
   timetree_id: "3108417456042034397"
   content: TBD
+  timetree_synced_date: 2027-10-20 19:00:00 +0900
+  timetree_synced_content: 3652591102-3
 - id: event-20271027-timetree-82783462
   slug: 20271027-timetree-82783462
   date: 2027-10-27 18:00:00 +0900
@@ -12,3 +14,5 @@
   site: 渋谷La.mama
   timetree_id: "3108417596282783462"
   content: TBD
+  timetree_synced_date: 2027-10-27 18:00:00 +0900
+  timetree_synced_content: 3652591102-3
