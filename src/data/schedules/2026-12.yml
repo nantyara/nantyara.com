@@ -144,16 +144,32 @@
 - id: event-20261214-timetree-67377512
   slug: 20261214-timetree-67377512
   date: 2026-12-14 18:00:00 +0900
-  title: 東新宿LOVE TKO
+  title: 隔月刊御茶海マミ 12月号（vol.012）
   site: 東新宿LOVE TKO
   timetree_id: "3073656625467377512"
-  content: TBD
+  content: |
+    special guest：ぬる（S.B.Q.アイドル部） / S.B.Q.（Q太郎・opening act）
+
+    18時open 19時00分start
+    1,500円（drink別）
+
+    19時00分　S.B.Q.
+    19時20分　ぬる
+    20時15分　御茶海マミ
+    21時00分　みさぬるコラボ
   images:
+    - /events/20261214-kakugekkan-misami-vol12.jpg
     - /events/20261214-timetree-67377512.jpg
   labels:
     - マミソロ
   timetree_synced_date: 2026-12-14 18:00:00 +0900
   timetree_synced_content: 3652591102-3
+  acts:
+    - ぬる
+    - Q太郎
+  sources:
+    - https://x.com/samami27/status/2132392361091322127
+    - https://x.com/nantyaraidol/status/2132353839714205769
 - id: event-20261215-timetree-65971750
   slug: 20261215-timetree-65971750
   date: 2026-12-15 18:00:00 +0900
@@ -326,9 +342,16 @@
   title: S.B.Q.個人撮影会
   site: S.B.Q.個人撮影会
   timetree_id: "3108398878513317114"
-  content: TBD
+  content: |
+    なんちゃらアイドル撮影会（Studio S.B.Q）。
+
+    予約サイト: https://studio.sbq.info/
+    ※12月10日20時に予約開始、完売。
   timetree_synced_date: 2026-12-27 12:00:00 +0900
   timetree_synced_content: 3652591102-3
+  sources:
+    - https://x.com/nantyaraidol/status/2130762042491728118
+    - https://x.com/nantyaraidol/status/2131017842229416220
 - id: event-20261229-timetree-86506975
   slug: 20261229-timetree-86506975
   date: 2026-12-29 19:00:00 +0900
