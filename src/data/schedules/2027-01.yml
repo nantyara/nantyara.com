@@ -233,6 +233,17 @@
   content: TBD
   timetree_synced_date: 2027-01-28 18:00:00 +0900
   timetree_synced_content: 3652591102-3
+- id: event-20270130-timetree-45956048
+  slug: 20270130-timetree-45956048
+  date: 2027-01-30 12:00:00 +0900
+  title: 渋谷 MsmileBOX
+  site: 渋谷 MsmileBOX
+  timetree_id: "3125366337245956048"
+  timetree_synced_date: 2027-01-30 12:00:00 +0900
+  timetree_synced_content: 3652591102-3
+  content: TBD
+  images:
+    - /events/20270130-timetree-45956048.jpg
 - id: event-20270129-timetree-72900814
   slug: 20270129-timetree-72900814
   date: 2027-01-30 19:00:00 +0900
