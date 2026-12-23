@@ -42,14 +42,36 @@
 - id: event-20270104-timetree-46198304
   slug: 20270104-timetree-46198304
   date: 2027-01-04 19:00:00 +0900
-  title: 渋谷La.mama
+  title: なんちゃらアイドル主催 大人の文化祭～新年書初めとか～
   site: 渋谷La.mama
   timetree_id: "3112584712846198304"
-  content: TBD
+  content: |
+    なんちゃらアイドル主催「大人の文化祭～新年書初めとか～」
+
+    【タイムテーブル】
+    Live
+    19:00 ギャロウズ
+    19:30 S.B.Q.アイドル部
+    20:30 sommeil sommeil
+    21:00 なんちゃらアイドル
+
+    stage
+    20:00 ぽ～くちょっぷ（お笑いライブ）
+
+    OPEN 18:30 / START 19:00
+    ¥2,500（drink別）／予約不要
   timetree_synced_date: 2027-01-04 19:00:00 +0900
   timetree_synced_content: 3652591102-3
   images:
     - /events/20270104-timetree-46198304.jpg
+  acts:
+    - ギャロウズ
+    - S.B.Q.アイドル部
+    - sommeil sommeil
+    - ぽ～くちょっぷ
+  sources:
+    - https://x.com/sommeil_staff/status/2134866404293923305
+    - https://x.com/sommeil_staff/status/2132773897326202934
 - id: event-20270105-timetree-93182614
   slug: 20270105-timetree-93182614
   date: 2027-01-05 18:00:00 +0900
@@ -163,12 +185,16 @@
 - id: event-20270118-timetree-35106169
   slug: 20270118-timetree-35106169
   date: 2027-01-18 18:00:00 +0900
-  title: 東新宿LOVE TKO
+  title: sommeil sommeil＆なんちゃらアイドル マンスリー2マンライブ！
   site: 東新宿LOVE TKO
   timetree_id: "3108405957735106169"
   content: ソメソメツーマン
   timetree_synced_date: 2027-01-18 18:00:00 +0900
   timetree_synced_content: 1013633807-24
+  acts:
+    - sommeil sommeil
+  sources:
+    - https://x.com/sommeil_staff/status/2134866404293923305
 - id: event-20270119-timetree-94551808
   slug: 20270119-timetree-94551808
   date: 2027-01-19 18:00:00 +0900
@@ -229,12 +255,14 @@
 - id: event-20270128-timetree-19202182
   slug: 20270128-timetree-19202182
   date: 2027-01-28 18:00:00 +0900
-  title: 渋谷La.mama
+  title: 大人の文化祭 in 渋谷ラママ 太宰ちゃん大復活祭！
   site: 渋谷La.mama
   timetree_id: "3108407190919202182"
   content: TBD
   timetree_synced_date: 2027-01-28 18:00:00 +0900
   timetree_synced_content: 3652591102-3
+  sources:
+    - https://x.com/nantyaraidol/status/2130668346597384497
 - id: event-20270130-timetree-45956048
   slug: 20270130-timetree-45956048
   date: 2027-01-30 12:00:00 +0900
