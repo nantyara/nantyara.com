@@ -258,7 +258,10 @@
   title: 大人の文化祭 in 渋谷ラママ 太宰ちゃん大復活祭！
   site: 渋谷La.mama
   timetree_id: "3108407190919202182"
-  content: TBD
+  content: |
+    太宰ちゃんのソロ出演あり。
+  acts:
+    - 太宰ちゃん
   timetree_synced_date: 2027-01-28 18:00:00 +0900
   timetree_synced_content: 3652591102-3
   sources:
