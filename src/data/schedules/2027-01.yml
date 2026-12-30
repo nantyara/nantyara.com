@@ -81,6 +81,8 @@
   content: TBD
   timetree_synced_date: 2027-01-05 18:00:00 +0900
   timetree_synced_content: 3652591102-3
+  images:
+    - /events/20270105-timetree-93182614.jpg
 - id: event-20270110-timetree-92449568
   slug: 20270110-timetree-92449568
   date: 2027-01-10 11:00:00 +0900
@@ -234,6 +236,17 @@
   sources:
     - https://x.com/723chatoNne/status/2124841643534848463
   timetree_id: "3108406448577725517"
+- id: event-20270122-timetree-94280525
+  slug: 20270122-timetree-94280525
+  date: 2027-01-22 19:00:00 +0900
+  title: 神田shojimaru
+  site: 神田shojimaru
+  timetree_id: "3132235444394280525"
+  timetree_synced_date: 2027-01-22 19:00:00 +0900
+  timetree_synced_content: 3652591102-3
+  content: TBD
+  images:
+    - /events/20270122-timetree-94280525.jpg
 - id: event-20270123-timetree-21424829
   slug: 20270123-timetree-21424829
   date: 2027-01-23 12:00:00 +0900
