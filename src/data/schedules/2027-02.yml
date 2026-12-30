@@ -32,8 +32,10 @@
     - 小日向由衣
     - オフィスカジュアルズ
   images:
-    - /events/20270207-timetree-66134711-1.jpg
-    - /events/20270207-timetree-66134711-2.jpg
+    - /events/20270207-timetree-66134711-v2-1.jpg
+    - /events/20270207-timetree-66134711-v2-2.jpg
+  sources:
+    - https://x.com/samami27/status/2138131904998350976
 - id: event-20270209-timetree-94442117
   slug: 20270209-timetree-94442117
   date: 2027-02-09 19:00:00 +0900
