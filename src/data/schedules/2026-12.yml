@@ -1,12 +1,15 @@
 - id: event-20261201-timetree-57323456
   slug: 20261201-timetree-57323456
   date: 2026-12-01 18:00:00 +0900
-  title: 新宿めたもるふぉーぜ
+  title: 御茶海マミ バーイベント
   site: 新宿めたもるふぉーぜ
   timetree_id: "3108390821557323456"
-  content: TBD
+  content: |
+    歌舞伎町めたもるふぉーぜで開催する御茶海マミのソロバーイベント。
   labels:
     - マミソロ
+  sources:
+    - https://x.com/samami27/status/2130553350970302725
 - id: event-20261202-timetree-60766937
   slug: 20261202-timetree-60766937
   date: 2026-12-02 19:00:00 +0900
@@ -27,6 +30,19 @@
     19:30〜20:05 sommeil sommeil
     20:10〜20:45 なんちゃらアイドル
     20:50～21:25 S.B.Q.アイドル
+- id: event-20261205-mami-kagurazaka
+  slug: 20261205-mami-kagurazaka
+  date: 2026-12-05 00:00:00 +0900
+  time_tbd: true
+  title: 御茶海マミポートレイトin神楽坂あたり
+  site: Studio S.B.Q
+  labels:
+    - マミソロ
+  content: |
+    神楽坂周辺での屋外ポートレイト撮影会。Studio S.B.Qでの撮影も可。
+    詳細：https://studio.sbq.info/events/mami1205
+  sources:
+    - https://x.com/samami27/status/2130553350970302725
 - id: event-20261206-timetree-78581255
   slug: 20261206-timetree-78581255
   date: 2026-12-06 13:00:00 +0900
@@ -173,10 +189,13 @@
 - id: event-20261215-timetree-65971750
   slug: 20261215-timetree-65971750
   date: 2026-12-15 18:00:00 +0900
-  title: 新宿めたもるふぉーぜ
+  title: あおはるバーイベント
   site: 新宿めたもるふぉーぜ
   timetree_id: "3108393612765971750"
-  content: TBD
+  content: |
+    新宿めたもるふぉーぜで18時から開催。
+  sources:
+    - https://x.com/nantyaraidol/status/2132518780114973088
   labels:
     - あおはるソロ
   timetree_synced_date: 2026-12-15 18:00:00 +0900
@@ -272,10 +291,16 @@
 - id: event-20261224-timetree-75884385
   slug: 20261224-timetree-75884385
   date: 2026-12-24 11:00:00 +0900
-  title: 新宿ポトレ(集合めたもるふぉーぜ)
-  site: 新宿ポトレ(集合めたもるふぉーぜ)
+  title: クリスマスポトレ！
+  site: 歌舞伎町めたもるふぉーぜ
   timetree_id: "3108396908775884385"
-  content: TBD
+  content: |
+    御茶海マミ・あおはるのポートレイト撮影会。受付はBARめたもるふぉーぜ。
+    各モデルとも11時、13時、14時、15時、16時、17時開始の全6枠。各枠10,000円。両モデルとも完売。
+    御茶海マミ：https://studio.sbq.info/events/1225mami
+    あおはる：https://studio.sbq.info/events/ao1225
+  sources:
+    - https://x.com/samami27/status/2130553350970302725
   timetree_synced_date: 2026-12-24 11:00:00 +0900
   timetree_synced_content: 3652591102-3
 - id: event-20261225-timetree-22230753
@@ -343,14 +368,16 @@
 - id: event-20261227-timetree-13317114
   slug: 20261227-timetree-13317114
   date: 2026-12-27 12:00:00 +0900
-  title: S.B.Q.個人撮影会
-  site: S.B.Q.個人撮影会
+  end: 2026-12-27 21:45:00 +0900
+  title: 御茶海マミ・あおはる 個人撮影会
+  site: Studio S.B.Q
   timetree_id: "3108398878513317114"
   content: |
-    なんちゃらアイドル撮影会（Studio S.B.Q）。
-
-    予約サイト: https://studio.sbq.info/
-    ※12月10日20時に予約開始、完売。
+    御茶海マミ、あおはるそれぞれの個人撮影会。両モデルとも全枠完売。
+    12:00から21:00まで毎時開始、各45分・各モデル10枠。
+    各枠10,000円、動画4,000円。
+    御茶海マミ：https://studio.sbq.info/events/mami20261227
+    あおはる：https://studio.sbq.info/events/ao20261227
   timetree_synced_date: 2026-12-27 12:00:00 +0900
   timetree_synced_content: 3652591102-3
   sources:
