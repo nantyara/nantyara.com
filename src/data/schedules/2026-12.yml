@@ -1,10 +1,13 @@
 - id: event-20261201-timetree-57323456
   slug: 20261201-timetree-57323456
   date: 2026-12-01 18:00:00 +0900
-  title: 新宿めたもるふぉーぜ
+  title: 御茶海マミ バーイベント
   site: 新宿めたもるふぉーぜ
   timetree_id: "3108390821557323456"
-  content: TBD
+  content: |
+    歌舞伎町めたもるふぉーぜで開催。
+  sources:
+    - https://x.com/samami27/status/2130553350970302725
   labels:
     - マミソロ
 - id: event-20261202-timetree-60766937
@@ -173,10 +176,13 @@
 - id: event-20261215-timetree-65971750
   slug: 20261215-timetree-65971750
   date: 2026-12-15 18:00:00 +0900
-  title: 新宿めたもるふぉーぜ
+  title: あおはるバーイベント
   site: 新宿めたもるふぉーぜ
   timetree_id: "3108393612765971750"
-  content: TBD
+  content: |
+    新宿めたもるふぉーぜで18時から開催。
+  sources:
+    - https://x.com/nantyaraidol/status/2132518780114973088
   labels:
     - あおはるソロ
   timetree_synced_date: 2026-12-15 18:00:00 +0900
@@ -272,10 +278,13 @@
 - id: event-20261224-timetree-75884385
   slug: 20261224-timetree-75884385
   date: 2026-12-24 11:00:00 +0900
-  title: 新宿ポトレ(集合めたもるふぉーぜ)
+  title: クリスマスポートレート撮影会
   site: 新宿ポトレ(集合めたもるふぉーぜ)
   timetree_id: "3108396908775884385"
-  content: TBD
+  content: |
+    集合場所は新宿めたもるふぉーぜ。
+  sources:
+    - https://x.com/samami27/status/2130553350970302725
   timetree_synced_date: 2026-12-24 11:00:00 +0900
   timetree_synced_content: 3652591102-3
 - id: event-20261225-timetree-22230753
