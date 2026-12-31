@@ -239,14 +239,30 @@
 - id: event-20270122-timetree-94280525
   slug: 20270122-timetree-94280525
   date: 2027-01-22 19:00:00 +0900
-  title: 神田shojimaru
+  title: THE SHOJIMARU 3MAN LIVE
   site: 神田shojimaru
   timetree_id: "3132235444394280525"
   timetree_synced_date: 2027-01-22 19:00:00 +0900
   timetree_synced_content: 3652591102-3
-  content: TBD
+  content: |
+    『THE SHOJIMARU 3MAN LIVE』
+
+    【出演】
+    なんちゃらアイドル
+    美里ウィンチェスター
+    波浮すわ（19:00〜 トッパー・40分）
+
+    OPEN 18:30 / START 19:00
+    ¥2,500＋1drink
+    終演後物販あり
   images:
     - /events/20270122-timetree-94280525.jpg
+  acts:
+    - 美里ウィンチェスター
+    - 波浮すわ
+  sources:
+    - https://x.com/suwaru_u/status/2137442259016769571
+    - https://x.com/suwaru_u/status/2137518934521966957
 - id: event-20270123-timetree-21424829
   slug: 20270123-timetree-21424829
   date: 2027-01-23 12:00:00 +0900
