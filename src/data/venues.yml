@@ -382,6 +382,10 @@
   address: 東京都杉並区阿佐谷南1-36-16 B1F
   url: https://www.loft-prj.co.jp/schedule/lofta/
   note: トークライブ中心のライブハウス＆バー（LOFT PROJECT系列）
+- id: emosia-kagurazaka
+  name: エモーシア神楽坂
+  address: 東京都新宿区矢来町112 第二松下ビルB1F
+  url: https://www.emosia.jp/
 - id: trash-up
   name: 神楽坂TRASH-UP!!
   aliases:
